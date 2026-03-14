@@ -154,3 +154,41 @@ void editClass(struct st_class* c[], int csize){
     }
 
 }
+
+
+void printMyClasses(int my[], int msize, struct st_class* c[], int csize){
+    int find_class;
+    for(int i=0; i<msize; i++){
+         for(int j=0; j<csize; j++){
+            if(c[j]->code == my[i]){
+                printf("%d. [%d] %s [credit %d - %s]\n",i+1,c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]);    
+            }
+        }   
+    }
+}
+
+void saveMyClass(int my[], int msize, struct st_class* c[], int csize){
+    FILE* file;
+    file = fopen("my_classes.txt","w");
+
+    int total_credits = 0;
+    int grade_credits = 0;
+    int pf_credits = 0;
+    fprintf(file,"My classes\n");
+    for(int i=0; i < msize; i++){
+        for(int j=0; j < csize; j++){
+            if(c[j]->code == my[i]){
+                fprintf(file,"%d. [%d] %s [credit %d - %s]\n",i+1,c[j]->code, c[j]->name, c[j]->unit, kname[c[j]->grading-1]); 
+                total_credits += c[j]->unit;
+                if(c[j]->grading == 1)
+                    grade_credits += c[j]->unit;
+                else
+                    pf_credits += c[j]->unit;
+                break;
+            }
+        }
+    }
+    fprintf(file,"All : %d classes, %d credits (A+~F %d credits, P/F %d credits)",msize,total_credits,grade_credits,pf_credits);
+	
+    fclose(file);
+} 

@@ -18,3 +18,6 @@ void saveAllClasses(struct st_class* c[], int csize); // Save all class list
 int applyMyClasses(int my[], int msize, struct st_class* c[], int csize);
 int addNewClass(struct st_class* c[], int csize);
 void editClass(struct st_class* c[], int csize);
+void printMyClasses(int my[], int msize, struct st_class* c[], int csize); // Print my classes
+void saveMyClass(int my[], int msize, struct st_class* c[], int csize); // Save my classes
+
