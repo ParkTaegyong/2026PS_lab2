@@ -1,0 +1,4 @@
+main_all
+main
+*.o
+*.exe
