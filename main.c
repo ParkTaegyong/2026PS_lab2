@@ -28,7 +28,7 @@ int main(void) {
 		else if(no == 2){ 
 			printf("> 2.Add a Class\n");
 			count = addNewClass(classes, count);
-		}
+		}/*
 		else if(no == 3){ 
 			printf("> 3.Modify a Class\n");
 			editClass(classes, count);
@@ -41,12 +41,12 @@ int main(void) {
 			scanf("%s", name);
 			findClasses(name, classes, count);
 		}
-		/*
+		
 		else if(no == 5){
 			printf("> 5.Apply a class\n");
 			mycount = applyMyClasses(myclass, mycount, classes, count);
 			printf("%d classes has been applied.\n", mycount);
-		}
+		}/*
 		else if(no == 6){
 			printf("> 6.My classes\n");
 			printMyClasses(myclass, mycount, classes, count);

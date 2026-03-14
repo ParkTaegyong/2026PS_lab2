@@ -43,3 +43,56 @@ void findClasses(char* name, struct st_class* c[], int csize){
 	}
 	printf("%d classes found.\n", count);
 }
+
+int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
+    int class_code;
+    
+   
+    while(1){
+        int find_class = 0;
+        int find = 0;
+        if(msize >= 10){
+            printf("You can enroll in up to 10 courses.");
+            break;
+        }
+        printf("Enter a class code > ");
+        scanf("%d",&class_code);
+        // 입력받은 과목배열이랑 my[]에 포함되어있는지 확인
+        // 중복이라면 경고 문고 출력 및 msize 리턴 후 해당 함수 종료
+        int duplicate = 0;
+        for(int i=0; i<msize; i++){
+            if(my[i] == class_code){
+                printf("This class has already been registered.\n");
+                printf("Please try again");
+                duplicate = 1;
+            }
+        }
+        if(duplicate) continue; // 중복된경우 다시 입력 유도
+
+        // 중복되지 않은 class code일 경우
+        // 수업 목록에 해당 class code가 있는지 확인
+        // 있으면 추가
+        for(int i=0; i<csize; i++){
+            if(c[i]->code == class_code){
+                find =1;
+                find_class = i;
+                break;
+            }
+        }
+        // 존재하지 않는 class code인 경우 경고문 출력
+        if(find == 0){
+            printf("No class code\n");
+        }
+        else if(find == 1){
+            my[msize] = class_code;
+            msize += 1;
+            printf("[%d] %s [credit %d - %s]\n",c[find_class]->code, c[find_class]->name, c[find_class]->unit, kname[c[find_class]->grading-1]);
+        }
+        int run;
+        printf("Add more?(1:Yes 2:No) > ");
+        scanf("%d",&run);
+        if(run != 1) break;
+    }
+    
+	return msize;
+}
