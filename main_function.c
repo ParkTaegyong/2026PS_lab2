@@ -121,3 +121,36 @@ int addNewClass(struct st_class* c[], int csize){
     c[csize] = p;
     return csize + 1;
 }
+
+void editClass(struct st_class* c[], int csize){
+	struct st_class* p;
+	int code;
+    int find =0;
+	printf(">> Enter a code of class > ");
+	scanf("%d", &code);
+    
+	
+	// You must complete this section.
+    // 입력된 코드에 해당되는 정보 찾기
+      for(int i=0; i< csize; i++){ 
+        if(c[i]->code == code){
+            p = c[i];
+            find = 1;
+        }
+    }
+    if(find ==1){
+	printf("> Current: [%d] %s [credits %d - %s]\n",p->code, p->name, p->unit, kname[p->grading-1]);
+	printf("> Enter new class name > ");
+	scanf("%s", p->name);
+	printf("> Enter new credits > ");
+	scanf("%d", &(p->unit));
+	printf("> Enter new grading(1:Grade, 2: P/F) > ");
+	scanf("%d", &(p->grading));
+
+	printf("> Modified.\n");
+    }
+    else{
+        printf("The entered code of class could not be found\n");
+    }
+
+}

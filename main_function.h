@@ -17,3 +17,4 @@ void findClasses(char* name, struct st_class* c[], int csize); // Search a class
 void saveAllClasses(struct st_class* c[], int csize); // Save all class list
 int applyMyClasses(int my[], int msize, struct st_class* c[], int csize);
 int addNewClass(struct st_class* c[], int csize);
+void editClass(struct st_class* c[], int csize);

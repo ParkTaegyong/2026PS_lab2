@@ -24,16 +24,16 @@ int main(void) {
 		if(no == 1){ 
 			printf("> 1.Class list (%d classes)\n", count);
 			printAllClasses(classes, count);
-		}/*
+		}
 		else if(no == 2){ 
 			printf("> 2.Add a Class\n");
 			count = addNewClass(classes, count);
-		}/*
+		}
 		else if(no == 3){ 
 			printf("> 3.Modify a Class\n");
 			editClass(classes, count);
 		}
-		*/
+		
 		else if(no == 4){
 			printf("> 4.Search a Class\n");
 			printf(">> Enter class name > ");
