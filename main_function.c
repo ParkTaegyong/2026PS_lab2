@@ -96,3 +96,28 @@ int applyMyClasses(int my[], int msize, struct st_class* c[], int csize){
     
 	return msize;
 }
+
+int addNewClass(struct st_class* c[], int csize){
+// Caution : Don't allow the duplicate class code.
+// You must complete this function.
+
+	struct st_class* p = (struct st_class*)malloc(sizeof(struct st_class));
+
+	printf(">> code number > ");
+	scanf("%d", &(p->code));
+	printf(">> class name > ");
+	scanf("%s", p->name);
+	printf(">> credits > ");
+	scanf("%d", &(p->unit));
+	printf(">> grading (1: A+~F, 2: P/F) > ");
+	scanf("%d", &(p->grading));
+    //이미 추가된 등록코드인지 확인
+    for(int i=0; i< csize; i++){ 
+        if(c[i]->code == p->code){
+            printf("Caution : Duplicate code entry\n");
+            return csize;
+        }     
+    }
+    c[csize] = p;
+    return csize + 1;
+}
