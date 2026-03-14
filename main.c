@@ -46,7 +46,7 @@ int main(void) {
 			printf("> 5.Apply a class\n");
 			mycount = applyMyClasses(myclass, mycount, classes, count);
 			printf("%d classes has been applied.\n", mycount);
-		}/*
+		}
 		else if(no == 6){
 			printf("> 6.My classes\n");
 			printMyClasses(myclass, mycount, classes, count);
@@ -58,7 +58,7 @@ int main(void) {
 			saveAllClasses(classes, count);
 			printf("\n> All of class list ware saved to classes.txt.\n");
 		}
-		*/	
+			
 		else break;
 	}
 	return 0;
